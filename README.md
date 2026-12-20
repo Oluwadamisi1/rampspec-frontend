@@ -14,6 +14,12 @@ Set `NEXT_PUBLIC_API_BASE_URL` to the RampSpec backend origin. The completed
 reviewer workflow is available at `/runs/new/submit`: it sends an idempotent
 SEP-1 reference run and displays only the report returned by the backend.
 
+Runner registration at `/settings/runners` collects only name, mode, version,
+and optional capability tags. It never asks for registration tokens or keys;
+credential-like values are rejected and cleared. The form reports pending,
+accepted, conflict, rejected, stale, and unauthorized responses from
+`POST /v1/runners`.
+
 ## Repository boundaries
 
 - API contracts and generated client inputs are owned by `rampspec-contracts`.
